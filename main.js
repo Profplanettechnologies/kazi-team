@@ -7,7 +7,8 @@ const list = document.querySelector('#task-list');
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  const title = form.elements.title.value;
+  const title = form.elements.title.value.trim();
+  if (!title) return;
   tasks.push(title);
   form.reset();
   render();
