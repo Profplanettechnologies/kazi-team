@@ -14,8 +14,17 @@ form.addEventListener('submit', (event) => {
   render();
 });
 
+const search = document.querySelector('#search');
+let timer;
+search.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(render, 300);
+});
+
 function render() {
-  list.replaceChildren(...tasks.map((title) => {
+  const text = search.value.trim().toLowerCase();
+  const shown = tasks.filter((title) => title.toLowerCase().includes(text));
+  list.replaceChildren(...shown.map((title) => {
     const li = document.createElement('li');
     li.textContent = title;
     return li;
