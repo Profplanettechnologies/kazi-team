@@ -14,8 +14,19 @@ form.addEventListener('submit', (event) => {
   render();
 });
 
+const search = document.querySelector('#search');
+const message = document.querySelector('#message');
+let timer;
+search.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(render, 300);
+});
+
 function render() {
-  list.replaceChildren(...tasks.map((title) => {
+  const text = search.value.trim().toLowerCase();
+  const visibleTasks = tasks.filter((title) => title.toLowerCase().includes(text));
+  message.textContent = visibleTasks.length === 0 ? 'No tasks found.' : '';
+  list.replaceChildren(...visibleTasks.map((title) => {
     const li = document.createElement('li');
     li.textContent = title;
     return li;
