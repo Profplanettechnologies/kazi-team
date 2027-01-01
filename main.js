@@ -21,3 +21,5 @@ function render() {
     return li;
   }));
 }
+
+document.querySelector('#year').textContent = new Date().getFullYear();
