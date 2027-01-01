@@ -15,6 +15,7 @@ form.addEventListener('submit', (event) => {
 });
 
 const search = document.querySelector('#search');
+const message = document.querySelector('#message');
 let timer;
 search.addEventListener('input', () => {
   clearTimeout(timer);
@@ -23,8 +24,9 @@ search.addEventListener('input', () => {
 
 function render() {
   const text = search.value.trim().toLowerCase();
-  const shown = tasks.filter((title) => title.toLowerCase().includes(text));
-  list.replaceChildren(...shown.map((title) => {
+  const visibleTasks = tasks.filter((title) => title.toLowerCase().includes(text));
+  message.textContent = visibleTasks.length === 0 ? 'No tasks found.' : '';
+  list.replaceChildren(...visibleTasks.map((title) => {
     const li = document.createElement('li');
     li.textContent = title;
     return li;
