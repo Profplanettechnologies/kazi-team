@@ -1,4 +1,4 @@
-const APP_NAME = 'Kazi Team Pro';
+const APP_NAME = 'Kazi Kesho';
 document.querySelector('#app-name').textContent = APP_NAME;
 
 const tasks = [];
